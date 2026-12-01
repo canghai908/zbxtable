@@ -8,9 +8,9 @@ import (
 
 	"github.com/sirupsen/logrus"
 	"go.opentelemetry.io/contrib/bridges/otellogrus"
+	"go.opentelemetry.io/otel"
 	"go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploggrpc"
 	"go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploghttp"
-	"go.opentelemetry.io/otel/log/global"
 	sdklog "go.opentelemetry.io/otel/sdk/log"
 )
 
@@ -39,7 +39,7 @@ func setupLogs(ctx context.Context, cfg Config) (func(context.Context) error, er
 		sdklog.WithResource(res),
 	)
 
-	global.SetLoggerProvider(lp)
+	otel.SetLoggerProvider(lp)
 	logProvider.Store(lp)
 	logsEnabled.Store(true)
 
